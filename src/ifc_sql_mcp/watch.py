@@ -30,7 +30,7 @@ from ifc_sql_mcp.dq.run import DqResult, DqRunError, check_model
 from ifc_sql_mcp.ingest.extract import sha256_file
 from ifc_sql_mcp.ingest.pipeline import IngestError, IngestResult, ingest_file
 
-type Version = tuple[int, int]
+type Version = tuple[int, int]  # Setup test of the maintainer check; closed, not merged.
 """A file's size and modification time in nanoseconds: what tells one save from the next."""
 
 
