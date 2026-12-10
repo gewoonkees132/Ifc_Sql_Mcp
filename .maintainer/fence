@@ -1,0 +1,89 @@
+# Paths a night may only propose changes to: a pull request touching any of them fails
+# the maintainer check until the owner approves its commit (MAINTAINER_OPEN).
+# Protected by itself: only the owner changes this file.
+#
+# One git pathspec per line. * also matches /, so *package.json matches package.json in
+# every folder. A plain folder name covers everything in it; a pattern with * must
+# match the whole path, so end it in /* for a folder (as in *migrations/*).
+
+# Guardrails: CI, this check, and the rules nights work under
+.github
+.maintainer
+ARCHITECTURE.md
+CLAUDE.md
+AGENTS.md
+.claude
+CODEOWNERS
+.gitattributes
+.gitmodules
+
+# Dependencies: manifests and lockfiles (nights propose new or updated dependencies)
+*package.json
+*package-lock.json
+*pnpm-lock.yaml
+*yarn.lock
+*requirements*.txt
+*pyproject.toml
+*poetry.lock
+*uv.lock
+*Pipfile
+*Pipfile.lock
+*go.mod
+*go.sum
+*Cargo.toml
+*Cargo.lock
+*Gemfile
+*Gemfile.lock
+*composer.json
+*composer.lock
+*.csproj
+*pom.xml
+*build.gradle*
+
+# Tool configs that decide what the checks see
+*.eslintrc*
+*eslint.config.*
+*.prettierrc*
+*tsconfig*.json
+*jest.config.*
+*vitest.config.*
+*pytest.ini
+*setup.cfg
+*tox.ini
+*.pre-commit-config.yaml
+*.golangci.*
+*clippy.toml
+*rustfmt.toml
+
+# One-way doors: edit these for this repository (data migrations, auth and permissions,
+# secret handling, payments, deploy and infra config, public API contracts)
+*migrations/*
+*Dockerfile
+*docker-compose*
+*.tf
+
+# This repository's own doors
+# The database: view SQL a migration loads (a file in use never changes), the read-only
+# role's engine, and who may connect to the embedded PostgreSQL
+src/ifc_sql_mcp/db/sql
+src/ifc_sql_mcp/db/engine.py
+src/ifc_sql_mcp/db/embedded.py
+# What SQL an LLM writes may do: run_sql's validator and its read-only execution
+src/ifc_sql_mcp/server/sql_guard.py
+src/ifc_sql_mcp/server/run_sql.py
+# The viewer's port (Host check, token, headers) and its read-only database access
+src/ifc_sql_mcp/viewer/security.py
+src/ifc_sql_mcp/viewer/reading.py
+# Settings and their secrets
+src/ifc_sql_mcp/config.py
+.env.example
+# Vendored third-party code and the checksums that pin it
+*vendor/*
+*SHA256SUMS
+# Licences, attribution, the security policy, the Python version
+*LICENSE
+DATA_ATTRIBUTION.md
+SECURITY.md
+.python-version
+# Decisions: only the owner records one
+docs/adr
